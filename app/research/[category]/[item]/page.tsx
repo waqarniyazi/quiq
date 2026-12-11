@@ -52,7 +52,7 @@ export async function generateMetadata({ params }: ItemPageProps): Promise<Metad
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="mb-12">
-      <h2 className="text-sm font-medium uppercase tracking-wider text-white/30 mb-4">{title}</h2>
+      <h2 className="text-sm font-medium uppercase tracking-wider text-[var(--color-muted)] mb-4">{title}</h2>
       {children}
     </section>
   )
@@ -62,7 +62,7 @@ function FactList({ entries }: { entries: string[] }) {
   return (
     <ul className="space-y-3">
       {entries.map((entry, index) => (
-        <li key={index} className="flex gap-3 text-[15px] text-white/60 leading-relaxed">
+        <li key={index} className="flex gap-3 text-[15px] text-[var(--color-ink-2)] leading-relaxed">
           <span className="mt-2 w-1 h-1 rounded-full bg-white/25 flex-shrink-0" />
           <span>{entry}</span>
         </li>
@@ -95,13 +95,13 @@ export default async function ItemPage({ params }: ItemPageProps) {
               ]}
             />
 
-            <h1 className="text-3xl md:text-4xl font-bold text-white leading-tight mb-4">
+            <h1 className="text-[length:var(--text-3xl)] font-semibold tracking-[var(--tracking-display)] text-[var(--color-ink)] leading-tight mb-4">
               {item.name}
             </h1>
 
             <div className="flex flex-wrap items-center gap-3 mb-8">
               {(item.vendor || item.origin) && (
-                <span className="text-sm text-white/40">
+                <span className="text-sm text-[var(--color-muted)]">
                   {[item.vendor, item.origin].filter(Boolean).join(' · ')}
                 </span>
               )}
@@ -133,14 +133,14 @@ export default async function ItemPage({ params }: ItemPageProps) {
               </figure>
             )}
 
-            <p className="text-lg text-white/60 leading-relaxed mb-14">{item.tagline}</p>
+            <p className="text-lg text-[var(--color-ink-2)] leading-relaxed mb-14">{item.tagline}</p>
 
             <Section title="What it is">
-              <p className="text-[15px] text-white/60 leading-[1.8]">{item.whatItIs}</p>
+              <p className="text-[15px] text-[var(--color-ink-2)] leading-[1.8]">{item.whatItIs}</p>
             </Section>
 
             <Section title="Why it matters to QUIQ">
-              <p className="text-[15px] text-white/60 leading-[1.8]">{item.whyItMatters}</p>
+              <p className="text-[15px] text-[var(--color-ink-2)] leading-[1.8]">{item.whyItMatters}</p>
             </Section>
 
             {item.keyFacts.length > 0 && (
@@ -173,11 +173,11 @@ export default async function ItemPage({ params }: ItemPageProps) {
                   href={`/research/${category.slug}/${previous.slug}`}
                   className="group p-5 rounded-xl border border-white/[0.06] bg-white/[0.02] hover:bg-white/[0.04] hover:border-white/[0.12] transition-all duration-300"
                 >
-                  <span className="flex items-center gap-2 text-xs text-white/30 mb-2">
+                  <span className="flex items-center gap-2 text-xs text-[var(--color-muted)] mb-2">
                     <ArrowLeft className="w-3.5 h-3.5" />
                     Previous
                   </span>
-                  <span className="block text-sm font-medium text-white/80 group-hover:text-blue-400 transition-colors">
+                  <span className="block text-sm font-medium text-white/80 group-hover:text-[var(--color-accent-text)] transition-colors">
                     {previous.name}
                   </span>
                 </Link>
@@ -190,11 +190,11 @@ export default async function ItemPage({ params }: ItemPageProps) {
                   href={`/research/${category.slug}/${next.slug}`}
                   className="group p-5 rounded-xl border border-white/[0.06] bg-white/[0.02] hover:bg-white/[0.04] hover:border-white/[0.12] transition-all duration-300 sm:text-right"
                 >
-                  <span className="flex items-center gap-2 text-xs text-white/30 mb-2 sm:justify-end">
+                  <span className="flex items-center gap-2 text-xs text-[var(--color-muted)] mb-2 sm:justify-end">
                     Next
                     <ArrowRight className="w-3.5 h-3.5" />
                   </span>
-                  <span className="block text-sm font-medium text-white/80 group-hover:text-blue-400 transition-colors">
+                  <span className="block text-sm font-medium text-white/80 group-hover:text-[var(--color-accent-text)] transition-colors">
                     {next.name}
                   </span>
                 </Link>

@@ -60,7 +60,7 @@ export default function PaginatedGrid({ children, pageSize = 12 }: PaginatedGrid
             onClick={() => goTo(page - 1)}
             disabled={page === 1}
             aria-label="Previous page"
-            className="flex items-center justify-center w-11 h-11 rounded-lg bg-white/5 border border-white/10 text-white/60 hover:text-white hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+            className="flex items-center justify-center w-11 h-11 rounded-lg bg-white/5 border border-white/10 text-[var(--color-ink-2)] hover:text-white hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
@@ -74,8 +74,8 @@ export default function PaginatedGrid({ children, pageSize = 12 }: PaginatedGrid
               aria-current={n === page ? 'page' : undefined}
               className={`w-11 h-11 rounded-lg text-sm font-medium transition-all ${
                 n === page
-                  ? 'bg-blue-500 text-white'
-                  : 'bg-white/5 border border-white/10 text-white/60 hover:text-white hover:bg-white/10'
+                  ? 'bg-[var(--color-accent)] text-[var(--color-accent-ink)]'
+                  : 'bg-white/5 border border-white/10 text-[var(--color-ink-2)] hover:text-white hover:bg-white/10'
               }`}
             >
               {n}
@@ -87,7 +87,7 @@ export default function PaginatedGrid({ children, pageSize = 12 }: PaginatedGrid
             onClick={() => goTo(page + 1)}
             disabled={page === totalPages}
             aria-label="Next page"
-            className="flex items-center justify-center w-11 h-11 rounded-lg bg-white/5 border border-white/10 text-white/60 hover:text-white hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+            className="flex items-center justify-center w-11 h-11 rounded-lg bg-white/5 border border-white/10 text-[var(--color-ink-2)] hover:text-white hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
           >
             <ChevronRight className="w-5 h-5" />
           </button>

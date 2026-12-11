@@ -1,0 +1,32 @@
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1.0625rem; --text-lg: 1.25rem; --text-xl: 1.5rem; --text-2xl: 2rem; --text-3xl: 2.5rem;
+  --text-display: clamp(3rem, 7vw + 0.5rem, 7.5rem); --text-section: clamp(2.25rem, 4vw + 0.5rem, 4.5rem);
+  --text-title: clamp(1.25rem, 0.6vw + 1rem, 1.5rem); --text-lead: clamp(1.125rem, 0.5vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 480ms;
+  --color-error: oklch(62% 0.2 27); --color-success: oklch(70% 0.15 150);
+  --container: 1280px; --gutter: 40px; --gap-columns: 16px; --section-gap-s: 96px; --section-gap: 160px; --section-gap-l: 200px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+
+  /* black, three lifted surfaces, white ink */
+  --color-paper: oklch(0 0 0); --color-paper-2: oklch(0.16 0.002 270); --color-paper-3: oklch(0.21 0.003 270);
+  --color-ink: oklch(0.985 0 0); --color-ink-2: oklch(0.84 0.003 270); --color-muted: oklch(0.7 0.004 270);
+  --color-rule: oklch(1 0 0 / 0.1); --color-rule-2: oklch(1 0 0 / 0.18);
+  /* the kit lid's sun: the one accent; red is reserved for blood and test lines */
+  --color-accent: oklch(0.87 0.16 88); --color-accent-2: oklch(0.72 0.18 50); --color-accent-ink: oklch(0.16 0.02 80); --color-accent-text: oklch(0.88 0.15 88);
+  --color-glow: oklch(0.8 0.17 75 / 0.22); --color-glow-2: oklch(0.65 0.2 30 / 0.14);
+  --color-focus: oklch(0.88 0.15 88);
+  --color-button: oklch(0.985 0 0); --color-button-ink: oklch(0.1 0 0);
+  --color-blood: oklch(0.52 0.2 20);
+  --color-strip: oklch(0.95 0.008 85); --color-band-1: oklch(0.9 0.04 12); --color-band-2: oklch(0.8 0.09 12); --color-band-3: oklch(0.68 0.15 14); --color-band-4: oklch(0.55 0.18 16); --color-band-5: oklch(0.42 0.15 16);
+  --color-iso-0: oklch(0.13 0.002 270); --color-iso-1: oklch(0.155 0.002 270); --color-iso-2: oklch(0.18 0.003 270); --color-iso-3: oklch(0.21 0.003 270); --color-iso-lit: oklch(0.27 0.004 270); --color-iso-lo: oklch(0.4 0.004 270); --color-iso-halo: oklch(0 0 0);
+  --color-gold: oklch(0.78 0.13 80); --color-shadow: oklch(0 0 0 / 0.35); --color-shade-ink: oklch(0.2 0.02 18);
+
+  /* the cassette and strip drawn as light white plastic and fibre */
+  --color-plastic-24: oklch(0.620 0.003 270); --color-plastic-28: oklch(0.676 0.003 270); --color-plastic-30: oklch(0.705 0.003 270); --color-plastic-32: oklch(0.733 0.003 270); --color-plastic-33: oklch(0.747 0.003 270); --color-plastic-34: oklch(0.761 0.003 270); --color-plastic-36: oklch(0.789 0.003 270); --color-plastic-37: oklch(0.803 0.003 270); --color-plastic-40: oklch(0.846 0.003 270); --color-plastic-42: oklch(0.874 0.003 270); --color-plastic-46: oklch(0.930 0.003 270); --color-plastic-58-warm: oklch(0.9 0.11 88);
+
+  --font-display: var(--font-geist), ui-sans-serif, system-ui, sans-serif; --font-body: var(--font-geist), ui-sans-serif, system-ui, sans-serif; --font-outlier: var(--font-body);
+  --radius-card: 28px; --radius-inner: 16px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
+  --tracking-display: -0.045em; --tracking-title: -0.02em;
+}

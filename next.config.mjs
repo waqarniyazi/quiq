@@ -10,33 +10,29 @@ const nextConfig = {
   },
   pageExtensions: ['js', 'jsx', 'md', 'mdx', 'ts', 'tsx'],
   async redirects() {
+    // Shop and product pages were removed when the site became an information site (Dec 2026).
+    const gone = ['/products', '/products/:id*', '/cart', '/integrated-test', '/quiq-ai', '/demo', '/investments', '/refunds', '/returns', '/shipping']
     return [
+      ...gone.map((source) => ({ source, destination: '/', permanent: true })),
       // Redirect Vercel preview URLs to canonical domain
       {
         source: '/:path*',
         has: [
           {
             type: 'host',
-            value: '(?!quiqhealth\\.in).*\\.vercel\\.app',
+            value: '.*\\.vercel\\.app',
           },
         ],
-        destination: 'https://quiqhealth.in/:path*',
+        destination: `${process.env.NEXT_PUBLIC_SITE_URL ?? 'https://quiq.health'}/:path*`,
         permanent: true,
       },
     ]
   },
   async headers() {
-    return [
-      {
-        source: '/:path*',
-        headers: [
-          {
-            key: 'X-Robots-Tag',
-            value: 'noindex, nofollow',
-          },
-        ],
-      },
-    ]
+    const noindex = (source) => ({ source, headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] })
+    // the wiki is never indexed, even once the rest of the site is
+    if (process.env.NEXT_PUBLIC_ALLOW_INDEXING === 'true') return [noindex('/wiki'), noindex('/wiki/:path*')]
+    return [noindex('/:path*')]
   },
 }
 

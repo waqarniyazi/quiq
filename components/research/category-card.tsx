@@ -48,16 +48,16 @@ export default function CategoryCard({ category, priority = false }: CategoryCar
 
       <div className="flex flex-col flex-1 p-3 sm:p-6">
         <div className="flex items-center gap-2 sm:gap-3 mb-1.5 sm:mb-2">
-          <Icon className="hidden sm:block w-4 h-4 flex-shrink-0 text-white/40 group-hover:text-white/70 transition-colors" />
-          <h2 className="text-sm sm:text-lg font-semibold leading-snug text-white group-hover:text-blue-400 transition-colors duration-300">
+          <Icon className="hidden sm:block w-4 h-4 flex-shrink-0 text-[var(--color-muted)] group-hover:text-white/70 transition-colors" />
+          <h2 className="text-base sm:text-[length:var(--text-title)] font-semibold tracking-[var(--tracking-title)] leading-snug text-[var(--color-ink)] group-hover:text-[var(--color-accent-text)] transition-colors duration-300">
             {category.title}
           </h2>
         </div>
-        <p className="text-xs sm:text-sm text-white/50 leading-relaxed flex-1 line-clamp-3 sm:line-clamp-none">
+        <p className="text-sm sm:text-[length:var(--text-md)] text-[var(--color-ink-2)] leading-relaxed flex-1 line-clamp-3 sm:line-clamp-none">
           {category.summary}
         </p>
 
-        <p className="mt-3 sm:mt-5 text-[11px] sm:text-xs text-white/30">
+        <p className="mt-3 sm:mt-5 text-[11px] sm:text-xs text-[var(--color-muted)]">
           {category.items.length} {category.items.length === 1 ? 'entry' : 'entries'}
         </p>
       </div>

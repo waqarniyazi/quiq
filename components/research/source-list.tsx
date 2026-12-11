@@ -13,9 +13,9 @@ export default function SourceList({ sources }: { sources: ResearchSource[] }) {
             href={source.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-start gap-1.5 text-white/60 hover:text-blue-400 transition-colors duration-200"
+            className="group inline-flex items-start gap-1.5 text-[var(--color-ink-2)] hover:text-[var(--color-accent-text)] transition-colors duration-200"
           >
-            <span className="underline decoration-white/15 underline-offset-4 group-hover:decoration-blue-400/50">
+            <span className="underline decoration-white/15 underline-offset-4 group-hover:decoration-[var(--color-accent-text)]">
               {source.title}
             </span>
             <ExternalLink className="w-3.5 h-3.5 flex-shrink-0 mt-0.5 opacity-50" />

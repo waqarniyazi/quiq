@@ -242,7 +242,7 @@ export default function AboutPage() {
                 From cancer markers and fertility checks to vitamins and infectious disease screening — all under ₹99.
               </p>
               <a
-                href="/products"
+                href="/#tests"
                 className="inline-flex px-6 py-3 rounded-full bg-white text-black font-medium text-sm hover:bg-white/90 transition-all"
               >
                 Browse Tests

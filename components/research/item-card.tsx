@@ -44,7 +44,7 @@ export default function ItemCard({ item, categorySlug, priority = false }: ItemC
       <div className="flex flex-col flex-1 p-6">
         <div className="flex items-start justify-between gap-4 mb-3">
           <div className="min-w-0">
-            <h3 className="text-lg font-semibold text-white group-hover:text-blue-400 transition-colors duration-300">
+            <h3 className="text-lg font-semibold text-white group-hover:text-[var(--color-accent-text)] transition-colors duration-300">
               {item.name}
             </h3>
             {(item.vendor || item.origin) && (
@@ -53,10 +53,10 @@ export default function ItemCard({ item, categorySlug, priority = false }: ItemC
               </p>
             )}
           </div>
-          <ArrowUpRight className="w-4 h-4 flex-shrink-0 text-white/20 group-hover:text-white/60 transition-colors duration-300" />
+          <ArrowUpRight className="w-4 h-4 flex-shrink-0 text-white/20 group-hover:text-[var(--color-ink-2)] transition-colors duration-300" />
         </div>
 
-        <p className="text-sm text-white/50 leading-relaxed flex-1">{item.tagline}</p>
+        <p className="text-sm text-[var(--color-ink-2)] leading-relaxed flex-1">{item.tagline}</p>
 
         {item.status && (
           <span

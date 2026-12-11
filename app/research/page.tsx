@@ -32,10 +32,10 @@ export default async function ResearchPage() {
         <section className="px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-6xl">
             <div className="text-center pt-12 pb-14">
-              <h1 className="text-5xl md:text-7xl font-bold bg-gradient-to-r from-white via-blue-100 to-purple-200 bg-clip-text text-transparent mb-6 leading-[1.1] pb-2">
+              <h1 className="text-[length:var(--text-section)] font-semibold tracking-[var(--tracking-display)] leading-none text-[var(--color-ink)] mb-6">
                 Research
               </h1>
-              <p className="max-w-2xl mx-auto text-base md:text-lg text-white/50 leading-relaxed">
+              <p style={{ marginInline: 'auto' }} className="max-w-[52ch] text-[length:var(--text-lead)] text-[var(--color-ink-2)] leading-relaxed">
                 What we have learned building a rapid self-test — {researchCategories.length} areas
                 of the diagnostics stack, {totalResearchItems} entries, every claim traced to a
                 source. Open to anyone who wants to understand how these tests actually work.

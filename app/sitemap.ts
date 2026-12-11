@@ -1,13 +1,12 @@
 import { MetadataRoute } from 'next'
 import { getAllPosts } from '@/lib/blog/posts'
 import { categoryHref, getBlogCategories } from '@/lib/blog/categories'
-import { products } from '@/lib/products'
 import { getResearchCategories } from '@/lib/research/data'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [allPosts, researchCategories] = await Promise.all([getAllPosts(), getResearchCategories()])
 
-  const baseUrl = 'https://quiqhealth.in'
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://quiq.health'
 
   // Static pages
   const staticPages: MetadataRoute.Sitemap = [
@@ -16,12 +15,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 1.0,
-    },
-    {
-      url: `${baseUrl}/products`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.9,
     },
     {
       url: `${baseUrl}/about`,
@@ -54,18 +47,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.6,
     },
     {
-      url: `${baseUrl}/investments`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/quiq-ai`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
       url: `${baseUrl}/terms`,
       lastModified: new Date(),
       changeFrequency: 'yearly',
@@ -73,24 +54,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${baseUrl}/privacy`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/shipping`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/returns`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/refunds`,
       lastModified: new Date(),
       changeFrequency: 'yearly',
       priority: 0.3,
@@ -109,14 +72,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: new Date(post.date),
     changeFrequency: 'monthly' as const,
     priority: 0.7,
-  }))
-
-  // Dynamic product pages
-  const productPages: MetadataRoute.Sitemap = products.map((product) => ({
-    url: `${baseUrl}/products/${product.slug}`,
-    lastModified: new Date(),
-    changeFrequency: 'weekly' as const,
-    priority: 0.8,
   }))
 
   const researchPages: MetadataRoute.Sitemap = researchCategories.flatMap((category) => [
@@ -141,5 +96,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }))
 
-  return [...staticPages, ...blogPages, ...blogCategoryPages, ...productPages, ...researchPages]
+  return [...staticPages, ...blogPages, ...blogCategoryPages, ...researchPages]
 }

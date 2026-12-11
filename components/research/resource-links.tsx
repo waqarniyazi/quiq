@@ -17,7 +17,7 @@ export default function ResourceLinks({ resources }: { resources?: ResearchResou
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/[0.08] bg-white/[0.03] text-sm text-white/70 hover:text-white hover:bg-white/[0.06] hover:border-white/[0.15] transition-all duration-300"
           >
-            <Icon className="w-4 h-4 text-white/40" />
+            <Icon className="w-4 h-4 text-[var(--color-muted)]" />
             {resource.label}
           </a>
         )

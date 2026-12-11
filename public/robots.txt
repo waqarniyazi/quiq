@@ -6,3 +6,6 @@ Disallow: /
 
 # Sitemap (uncomment when going public)
 # Sitemap: https://quiqhealth.in/sitemap.xml
+
+# The internal wiki is never crawled, even once the site is public
+Disallow: /wiki

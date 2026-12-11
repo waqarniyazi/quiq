@@ -87,23 +87,23 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
             <div className="flex items-center gap-4 mb-6">
               <div className="w-12 h-12 rounded-xl bg-white/[0.05] flex items-center justify-center flex-shrink-0">
-                <Icon className="w-5 h-5 text-white/50" />
+                <Icon className="w-5 h-5 text-[var(--color-ink-2)]" />
               </div>
               <span className="text-sm text-white/25 tabular-nums">
                 {String(category.number).padStart(2, '0')} / {researchCategories.length}
               </span>
             </div>
 
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-5 leading-tight">
+            <h1 className="text-[length:var(--text-section)] font-semibold tracking-[var(--tracking-display)] text-[var(--color-ink)] mb-5 leading-tight">
               {category.title}
             </h1>
-            <p className="text-lg text-white/60 leading-relaxed mb-8">{category.summary}</p>
+            <p className="text-lg text-[var(--color-ink-2)] leading-relaxed mb-8">{category.summary}</p>
 
             <div className="p-6 md:p-8 rounded-2xl border border-white/[0.06] bg-white/[0.02] mb-14">
               <p className="text-[15px] text-white/55 leading-[1.8]">{category.deepDive}</p>
             </div>
 
-            <h2 className="text-sm font-medium uppercase tracking-wider text-white/30 mb-6">
+            <h2 className="text-sm font-medium uppercase tracking-wider text-[var(--color-muted)] mb-6">
               {category.items.length} {category.items.length === 1 ? 'Entry' : 'Entries'}
             </h2>
 

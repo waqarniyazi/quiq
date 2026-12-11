@@ -1,37 +1,36 @@
 import type { Metadata, Viewport } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
-import { CartProvider } from '@/lib/cart'
 import { LanguageProvider } from '@/lib/i18n/context'
 import Script from 'next/script'
+import { Geist } from 'next/font/google'
 import './globals.css'
+import './site.css'
 
-const _geist = Geist({ subsets: ["latin"] });
-const _geistMono = Geist_Mono({ subsets: ["latin"] });
+// The domain and indexing are set per deployment: quiq.health indexes, preview and old domains do not.
+const geist = Geist({ subsets: ['latin'], variable: '--font-geist', display: 'swap' })
+
+const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://quiq.health'
+const INDEX = process.env.NEXT_PUBLIC_ALLOW_INDEXING === 'true'
+const DESCRIPTION = 'QUIQ is developing at-home blood tests for India that you read by eye: one drop from a fingertip, a five-shade card, a result in minutes.'
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://quiqhealth.in'),
+  metadataBase: new URL(SITE),
   title: {
-    default: 'QUIQ – Affordable At-Home Self-Test Diagnostics | Know Your Health',
+    default: 'QUIQ: at-home blood tests you read by eye',
     template: '%s | QUIQ',
   },
-  description: 'Premium at-home self-test kits under ₹99. CE & IVD certified rapid diagnostics with results in minutes. Democratising healthcare across India.',
-  keywords: [
-    'self-test kits', 'at-home diagnostics', 'rapid test India', 'health test kit',
-    'CE certified', 'IVD certified', 'affordable diagnostics', 'QUIQ', 'quiqhealth',
-    'home blood test', 'self testing', 'health screening India', 'rapid diagnostics',
-    'vitamin test', 'cholesterol test', 'diabetes test', 'thyroid test',
-  ],
-  authors: [{ name: 'QUIQ', url: 'https://quiqhealth.in' }],
+  description: DESCRIPTION,
+  keywords: ['at-home blood test India', 'lateral flow test', 'self-test kit', 'vitamin D test at home', 'B12 test at home', 'thyroid TSH test', 'HbA1c test', 'ferritin test', 'QUIQ'],
+  authors: [{ name: 'QUIQ', url: SITE }],
   creator: 'Santa Clara Wellness Private Limited',
   publisher: 'QUIQ',
   category: 'health',
   robots: {
-    index: false,
-    follow: false,
+    index: INDEX,
+    follow: INDEX,
     googleBot: {
-      index: false,
-      follow: false,
+      index: INDEX,
+      follow: INDEX,
       'max-video-preview': -1,
       'max-image-preview': 'large',
       'max-snippet': -1,
@@ -57,10 +56,10 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_IN',
-    url: 'https://quiqhealth.in',
+    url: SITE,
     siteName: 'QUIQ',
-    title: 'QUIQ – Affordable At-Home Self-Test Diagnostics',
-    description: 'Premium at-home self-test kits under ₹99. CE & IVD certified rapid diagnostics with results in minutes.',
+    title: 'QUIQ: at-home blood tests you read by eye',
+    description: DESCRIPTION,
     images: [
       {
         url: '/quiq-logo.png',
@@ -72,12 +71,12 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'QUIQ – Affordable At-Home Self-Test Diagnostics',
-    description: 'Premium at-home self-test kits under ₹99. CE & IVD certified. Results in minutes.',
+    title: 'QUIQ: at-home blood tests you read by eye',
+    description: DESCRIPTION,
     images: ['/quiq-logo.png'],
   },
   alternates: {
-    canonical: 'https://quiqhealth.in',
+    canonical: SITE,
   },
 }
 
@@ -94,8 +93,8 @@ const organizationSchema = {
   '@type': 'Organization',
   name: 'QUIQ',
   legalName: 'Santa Clara Wellness Private Limited',
-  url: 'https://quiqhealth.in',
-  logo: 'https://quiqhealth.in/quiq-logo.png',
+  url: SITE,
+  logo: `${SITE}/quiq-logo.png`,
   sameAs: [
     'https://www.linkedin.com/company/quiqhealth',
   ],
@@ -120,8 +119,8 @@ const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: 'QUIQ',
-  url: 'https://quiqhealth.in',
-  description: 'Affordable at-home self-test diagnostics under ₹99. CE & IVD certified.',
+  url: SITE,
+  description: DESCRIPTION,
   publisher: {
     '@type': 'Organization',
     name: 'QUIQ',
@@ -134,7 +133,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html lang="en" className={`dark ${geist.variable}`} suppressHydrationWarning>
       <head>
         <Script
           id="organization-jsonld"
@@ -147,12 +146,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
         />
       </head>
-      <body className="font-sans antialiased">
-        <CartProvider>
-          <LanguageProvider>
-            {children}
-          </LanguageProvider>
-        </CartProvider>
+      <body>
+        <LanguageProvider>
+          {children}
+        </LanguageProvider>
         <Analytics />
       </body>
     </html>

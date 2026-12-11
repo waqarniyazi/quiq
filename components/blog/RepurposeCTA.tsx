@@ -16,7 +16,7 @@ export function RepurposeCTA({ variant = 'sidebar' }: { variant?: 'sidebar' | 'i
                         Premium at-home self-test kits under ₹99. CE & IVD certified results in minutes. No lab visits, no appointments.
                     </p>
                     <Link
-                        href="/products"
+                        href="/#tests"
                         className="inline-flex items-center gap-2 px-8 py-3 rounded-full bg-white text-black font-medium text-sm hover:bg-white/90 transition-all duration-200 hover:scale-105 mt-2"
                     >
                         Shop Now
@@ -35,7 +35,7 @@ export function RepurposeCTA({ variant = 'sidebar' }: { variant?: 'sidebar' | 'i
                 Affordable diagnostics at home. CE & IVD certified. Results in minutes.
             </p>
             <Link
-                href="/products"
+                href="/#tests"
                 className="flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-full bg-white text-black text-sm font-medium hover:bg-white/90 transition-all duration-200 hover:scale-[1.02]"
             >
                 Shop Now
