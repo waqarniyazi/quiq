@@ -1,16 +1,16 @@
 // Renders the Quiq Wiki (github.com/AkhilPamburayam/quiq-wiki, private) into this site.
-// Run after pulling the wiki:  node scripts/wiki/build.mjs [path-to-quiq-wiki]
+// Run after pulling the wiki:  pnpm wiki:build [path-to-quiq-wiki]
+// Without a path, WIKI_DIR (environment or .env.local) is used, then ~/Projects/quiq-wiki.
 // Writes content/wiki/pages.json and copies the files the pages use into public/wiki/files/.
-// Both are served only behind the /wiki login in proxy.ts.
-// shortcut: a snapshot committed with the site, not a live read of the repo; switch to a build-time
-// clone with a GitHub token on Vercel if the wiki starts changing daily.
+// Both are served only behind the /wiki login in proxy.ts, and both are gitignored: the wiki is private
+// and this repo is not the place for it. See docs/wiki-integration.md.
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import assert from 'node:assert/strict'
 import Parser from 'wikiparser-node'
 
-const WIKI = path.resolve(process.argv[2] ?? path.join(os.homedir(), 'Projects/quiq-wiki'))
+const WIKI = path.resolve(process.argv[2] || process.env.WIKI_DIR || path.join(os.homedir(), 'Projects/quiq-wiki'))
 const SITE = path.resolve(import.meta.dirname, '../..')
 const PAGES = path.join(WIKI, 'pages')
 const FILES = path.join(WIKI, 'files')

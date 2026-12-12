@@ -6,8 +6,9 @@
     "node": ">=24.22.1"
   },
   "scripts": {
-    "dev": "next dev --webpack",
-    "build": "next build",
+    "dev": "node scripts/wiki/ensure.mjs && next dev --webpack",
+    "build": "node scripts/wiki/ensure.mjs && next build",
+    "wiki:build": "node --env-file-if-exists=.env.local scripts/wiki/build.mjs",
     "start": "next start",
     "lint": "eslint ."
   },
