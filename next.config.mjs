@@ -28,6 +28,15 @@ const nextConfig = {
       },
     ]
   },
+  async rewrites() {
+    // The Quiq Wiki (MediaWiki) runs as its own Vercel project; quiqhealth.in/wiki/... is forwarded
+    // there. It has its own logins. WIKI_ORIGIN overrides that project's address.
+    const wiki = (process.env.WIKI_ORIGIN || 'https://quiq-wiki.vercel.app').replace(/\/+$/, '')
+    return [
+      { source: '/wiki', destination: `${wiki}/wiki/` },
+      { source: '/wiki/:path*', destination: `${wiki}/wiki/:path*` },
+    ]
+  },
   async headers() {
     const noindex = (source) => ({ source, headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] })
     // the wiki is never indexed, even once the rest of the site is
