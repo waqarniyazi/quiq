@@ -30,9 +30,8 @@ const nextConfig = {
   },
   async rewrites() {
     // The Quiq Wiki (MediaWiki) runs as its own Vercel project; quiqhealth.in/wiki/... is forwarded
-    // there. It has its own logins. WIKI_ORIGIN is that project's address, e.g. https://quiq-wiki.vercel.app
-    const wiki = process.env.WIKI_ORIGIN?.replace(/\/+$/, '')
-    if (!wiki) return []
+    // there. It has its own logins. WIKI_ORIGIN overrides that project's address.
+    const wiki = (process.env.WIKI_ORIGIN || 'https://quiq-wiki.vercel.app').replace(/\/+$/, '')
     return [
       { source: '/wiki', destination: `${wiki}/wiki/` },
       { source: '/wiki/:path*', destination: `${wiki}/wiki/:path*` },
